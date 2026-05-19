@@ -1,0 +1,2090 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نبراس تون | Nebras-Toon</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Tajawal:wght@400;700;900&family=Baloo+Bhaijaan+2:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --star: #FFD700;
+    --cosmic: #0B0D2E;
+    --nebula-purple: #6C2FF7;
+    --nebula-pink: #FF3DA0;
+    --nebula-cyan: #00E5FF;
+    --nebula-green: #00FF9D;
+    --nebula-orange: #FF7A00;
+    --card-bg: rgba(255,255,255,0.05);
+    --card-border: rgba(255,255,255,0.12);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--cosmic);
+    color: #fff;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ===== CURSOR ===== */
+  .cursor-star {
+    position: fixed;
+    width: 20px; height: 20px;
+    pointer-events: none;
+    z-index: 9999;
+    font-size: 18px;
+    transform: translate(-50%,-50%);
+    transition: transform 0.1s;
+    animation: spin-star 3s linear infinite;
+  }
+  @keyframes spin-star { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+  /* ===== STARS BG ===== */
+  .stars-bg {
+    position: fixed; inset:0; z-index:0;
+    background: radial-gradient(ellipse at 20% 50%, #1a0533 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, #001a3a 0%, transparent 50%),
+                #070918;
+    overflow: hidden;
+  }
+  .stars-bg::before, .stars-bg::after {
+    content:'';
+    position:absolute;
+    inset:0;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.9) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 40%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 40% 10%, rgba(255,220,100,0.9) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 70%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(2px 2px at 75% 30%, rgba(100,200,255,0.9) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 60%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 80%, rgba(255,100,200,0.8) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 50% 55%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 85%, rgba(255,255,255,0.9) 0%, transparent 100%),
+      radial-gradient(1px 1px at 35% 90%, rgba(200,255,100,0.7) 0%, transparent 100%);
+    animation: twinkle 4s ease-in-out infinite alternate;
+  }
+  .stars-bg::after {
+    background-image:
+      radial-gradient(1px 1px at 5% 50%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 15%, rgba(255,255,255,0.9) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 45% 75%, rgba(255,200,100,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 20% 60%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 95% 40%, rgba(100,255,200,0.9) 0%, transparent 100%),
+      radial-gradient(2px 2px at 55% 25%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 30% 5%, rgba(255,150,255,0.8) 0%, transparent 100%);
+    animation-delay: 2s;
+  }
+  @keyframes twinkle {
+    0% { opacity: 0.6; }
+    100% { opacity: 1; }
+  }
+
+  /* ===== FLOATING PLANETS ===== */
+  .planet {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .planet-1 {
+    width: 180px; height: 180px;
+    background: radial-gradient(circle at 35% 35%, #a855f7, #4c1d95);
+    top: 5%; right: -60px;
+    box-shadow: 0 0 60px rgba(168,85,247,0.4), inset -20px -20px 40px rgba(0,0,0,0.5);
+    animation: float-planet 8s ease-in-out infinite;
+  }
+  .planet-1::after {
+    content:'';
+    position:absolute;
+    top:50%; left:-30%;
+    width:160%; height:30%;
+    border-radius:50%;
+    border: 8px solid rgba(168,85,247,0.4);
+    transform: translateY(-50%) rotateX(75deg);
+  }
+  .planet-2 {
+    width: 120px; height: 120px;
+    background: radial-gradient(circle at 35% 30%, #fb923c, #7c2d12);
+    bottom: 15%; left: -30px;
+    box-shadow: 0 0 50px rgba(251,146,60,0.4), inset -15px -15px 30px rgba(0,0,0,0.5);
+    animation: float-planet 11s ease-in-out infinite reverse;
+  }
+  .planet-3 {
+    width: 60px; height: 60px;
+    background: radial-gradient(circle at 35% 35%, #67e8f9, #0e7490);
+    top: 40%; right: 8%;
+    box-shadow: 0 0 30px rgba(103,232,249,0.5);
+    animation: float-planet 6s ease-in-out infinite 2s;
+  }
+  @keyframes float-planet {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-25px) rotate(5deg); }
+  }
+
+  /* ===== SHOOTING STARS ===== */
+  .shoot {
+    position: fixed;
+    width: 3px;
+    height: 3px;
+    background: #fff;
+    border-radius: 50%;
+    z-index: 0;
+    animation: shoot-star 4s linear infinite;
+    opacity: 0;
+  }
+  .shoot::after {
+    content:'';
+    position:absolute;
+    right:100%; top:50%;
+    width: 80px; height: 1px;
+    background: linear-gradient(to left, rgba(255,255,255,0.8), transparent);
+    transform: translateY(-50%);
+  }
+  .shoot:nth-child(1) { top: 15%; left: 100%; animation-delay: 0s; animation-duration: 3s; }
+  .shoot:nth-child(2) { top: 35%; left: 100%; animation-delay: 2s; animation-duration: 4s; }
+  .shoot:nth-child(3) { top: 60%; left: 100%; animation-delay: 5s; animation-duration: 3.5s; }
+  @keyframes shoot-star {
+    0% { transform: translateX(0) translateY(0); opacity: 1; }
+    100% { transform: translateX(-110vw) translateY(50px); opacity: 0; }
+  }
+
+  /* ===== LAYOUT ===== */
+  .wrapper { position: relative; z-index: 1; }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 16px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(7,9,24,0.6);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--nebula-purple), var(--nebula-pink));
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 0 20px rgba(108,47,247,0.6);
+    animation: pulse-logo 2s ease-in-out infinite;
+  }
+  @keyframes pulse-logo {
+    0%,100% { box-shadow: 0 0 20px rgba(108,47,247,0.6); }
+    50% { box-shadow: 0 0 40px rgba(255,61,160,0.8); }
+  }
+  .logo-text { line-height: 1; }
+  .logo-ar {
+    font-family: 'Baloo Bhaijaan 2', cursive;
+    font-size: 18px;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--nebula-cyan), var(--nebula-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .logo-en {
+    font-family: 'Fredoka One', cursive;
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 2px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+    align-items: center;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: all 0.3s;
+    font-family: 'Baloo Bhaijaan 2', cursive;
+  }
+  .nav-links a:hover {
+    color: #fff;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--nebula-purple), var(--nebula-pink)) !important;
+    color: #fff !important;
+    padding: 10px 24px !important;
+    box-shadow: 0 0 20px rgba(255,61,160,0.4);
+    font-family: 'Baloo Bhaijaan 2', cursive !important;
+    font-weight: 800 !important;
+  }
+  .nav-cta:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(255,61,160,0.7) !important; }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 20px 80px;
+    position: relative;
+  }
+
+  .hero-content { max-width: 900px; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(108,47,247,0.2);
+    border: 1px solid rgba(108,47,247,0.5);
+    border-radius: 100px;
+    padding: 8px 20px;
+    font-size: 13px;
+    color: var(--nebula-cyan);
+    margin-bottom: 30px;
+    font-family: 'Baloo Bhaijaan 2', cursive;
+    animation: fadeInDown 0.8s ease forwards;
+  }
+  .hero-badge span { animation: blink 1.5s infinite; }
+  @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+
+  .hero-title {
+    font-family: 'Baloo Bhaijaan 2', cursive;
+    font-size: clamp(52px, 9vw, 110px);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 10px;
+    animation: fadeInUp 1s ease 0.2s both;
+  }
+  .hero-title .line1 {
+    display: block;
+    background: linear-gradient(135deg, #fff 0%, var(--nebula-cyan) 50%, var(--nebula-purple) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-title .line2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 0.55em;
+    display: block;
+    background: linear-gradient(135deg, var(--nebula-pink), var(--nebula-orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 3px;
+  }
+
+  .hero-desc {
+    font-size: clamp(16px, 2.5vw, 20px);
+    color: rgba(255,255,255,0.7);
+    margin: 24px auto;
+    max-width: 650px;
+    line-height: 1.8;
+    animation: fadeInUp 1s ease 0.4s both;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 400;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 40px 0;
+    animation: fadeInUp 1s ease 0.5s both;
+    flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Fredoka One', cursive;
+    font-size: 36px;
+    background: linear-gradient(135deg, var(--star), var(--nebula-orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.5); }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeInUp 1s ease 0.6s both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--nebula-purple), var(--nebula-pink));
+    color: #fff;
+    border: none;
+    padding: 18px 40px;
+    border-radius: 50px;
+    font-size: 18px;
+    font-family: 'Baloo Bhaijaan 2', cursive;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 8px 40px rgba(255,61,160,0.5);
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::before {
+    content:'';
+    position:absolute;
+    inset:0;
+    background: linear-gradient(135deg, var(--nebula-pink), var(--nebula-orange));
+    opacity:0;
+    transition: opacity 0.3s;
+  }
+  .btn-primary:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 15px 50px rgba(255,61,160,0.7); }
+  .btn-primary:hover::before { opacity:1; }
+  .btn-primary span { position:relative; z-index:1; }
+
+  .btn-secondary {
+    background: transparent;
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.25);
+    padding: 18px 40px;
+    border-radius: 50px;
+    font-size: 18px;
+    font-family: 'Baloo Bhaijaan 2', cursive;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s;
+    backdrop-filter: blur(10px);
+  }
+  .btn-secondary:hover { border-color: var(--nebula-cyan); color: var(--nebula-cyan); transform: translateY(-3px); }
+
+  /* ===== FLOATING CHARACTERS ===== */
+  .hero-chars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .char {
+    position: absolute;
+    font-size: 60px;
+    animation: float-char 6s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(255,255,255,0.3));
+  }
+  .char:nth-child(1) { top: 20%; left: 5%; animation-delay: 0s; font-size: 50px; }
+  .char:nth-child(2) { top: 60%; left: 3%; animation-delay: 1s; font-size: 45px; }
+  .char:nth-child(3) { top: 25%; right: 5%; animation-delay: 0.5s; font-size: 55px; }
+  .char:nth-child(4) { top: 65%; right: 4%; animation-delay: 1.5s; font-size: 48px; }
+  .char:nth-child(5) { top: 10%; left: 20%; animation-delay: 2s; font-size: 35px; }
+  .char:nth-child(6) { top: 80%; right: 20%; animation-delay: 2.5s; font-size: 38px; }
+  @keyframes float-char {
+    0%,100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+  }
+
+  /* ===== SECTIONS COMMON ===== */
+  section { padding: 100px 40px; position: relative; }
+  .section-title {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .section-label {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--nebula-purple), var(--nebula-pink));
+    border-radius: 100px;
+    padding: 6px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    font-family: 'Baloo Bhaijaan 2', cursive;
+    letter-spacing: 1px;
+  }
+  .section-title h2 {
+    font-family: 'Baloo Bhaijaan 2', cursive;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 900;
+    line-height: 1.1;
+  }
+  .section-title p {
+    color: rgba(255,255,255,0.6);
+    margin-top: 16px;
+    font-size: 17px;
+    max-width: 600px;
+    margin-inline: auto;
+    line-height: 1.7;
+  }
+
+  /* ===== SECTIONS GRID ===== */
+  #sections { background: linear-gradient(180deg, transparent, rgba(108,47,247,0.05), transparent); }
+
+  .sections-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .section-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 28px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+  }
+  .section-card::before {
+    content:'';
+    position:absolute;
+    inset:0;
+    background: var(--card-grad);
+    opacity:0.06;
+    transition: opacity 0.4s;
+  }
+  .section-card:hover { transform: translateY(-8px); border-color: rgba(255,255,255,0.25); }
+  .section-card:hover::before { opacity: 0.15; }
+
+  .card-glow {
+    position:absolute;
+    top:-50%; right:-50%;
+    width:200%; height:200%;
+    background: radial-gradient(circle, var(--card-color) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+  .section-card:hover .card-glow { opacity: 0.08; }
+
+  .card-lock {
+    position:absolute;
+    top:16px;
+    left:16px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 11px;
+    display:flex; align-items:center; gap:4px;
+    backdrop-filter: blur(5px);
+  }
+  .card-lock.free {
+    background: rgba(0,255,157,0.15);
+    border-color: rgba(0,255,157,0.4);
+    color: var(--nebula-green);
+  }
+  .card-lock.premium {
+    background: rgba(255,215,0,0.15);
+    border-color: rgba(255,215,0,0.4);
+    color: var(--star);
+  }
+
+  .card-emoji {
+    font-size: 60px;
+    display: block;
+    margin-bottom: 20px;
+    animation: bounce-icon 3s ease-in-out infinite;
+  }
+  @keyframes bounce-icon {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .card-title {
+    font-family: 'Baloo Bhaijaan 2', cursive;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .card-desc { color: rgba(255,255,255,0.6); font-size: 14px; line-height: 1.7; margin-bottom: 20px; }
+
+  .card-tags { display:flex; gap:8px; flex-wrap:wrap; }
+  .tag {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 100px;
+    padding: 4px 12px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .card-preview {
+    height: 4px;
+    border-radius: 4px;
+    background: var(--card-color);
+    margin-top: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card-preview::after {
+    content:'';
+    position:absolute;
+    inset:0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+    animation: shimmer 2s linear infinite;
+  }
+  @keyframes shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+
+  .section-card.locked { opacity: 0.75; }
+  .section-card.locked:hover { opacity: 1; }
+
+  /* LOCKED OVERLAY */
+  .locked-overlay {
+    position:absolute;
+    inset:0;
+    background: rgba(7,9,24,0.5);
+    backdrop-filter: blur(2px);
+    border-radius: 28px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity:0;
+    transition: opacity 0.3s;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .section-card.locked:hover .locked-overlay { opacity:1; }
+  .locked-overlay .lock-icon { font-size: 40px; }
+  .locked-overlay p {
+    font-family: 'Baloo Bhaijaan 2', cursive;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--star);
+  }
+
+  /* ===== MINI GAME ===== */
+  #games { background: linear-gradient(180deg, transparent, rgba(0,229,255,0.04), transparent); }
+
+  .games-showcase {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .game-card {
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    min-height: 280px;
+    cursor: pointer;
+    transition: transform 0.4s;
+  }
+  .game-card:hover { transform: scale(1.02); }
+  .game-card.large { grid-column: span 2; min-height: 350px; }
+  @media (max-width: 768px) { .game-card.large { grid-column: span 1; } .games-showcase { grid-template-columns: 1fr; } }
+
+  .game-bg {
+    position:absolute; inset:0;
+    background: var(--g-bg);
+    overflow:hidden;
+  }
+
+  /* QUIZ GAME BG ANIMATION */
+  .quiz-dots { position:absolute; inset:0; }
+  .qdot {
+    position:absolute;
+    border-radius:50%;
+    animation: qdot-anim 3s linear infinite;
+    opacity:0.4;
+  }
+  @keyframes qdot-anim {
+    from { transform: translateY(100%) scale(0); opacity:0; }
+    50% { opacity:0.6; }
+    to { transform: translateY(-100%) scale(1.5); opacity:0; }
+  }
+
+  .game-content {
+    position: relative;
+    z-index: 2;
+    padding: 32px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+    min-height: inherit;
+  }
+  .game-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 100px;
+    padding: 4px 14px;
+    font-size: 12px;
+    margin-bottom: 12px;
+    backdrop-filter: blur(5px);
+    font-family: 'Baloo Bhaijaan 2', cursive;
+  }
+  .game-title {
+    font-family: 'Baloo Bhaijaan 2', cursive;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+  .game-desc { color: rgba(255,255,255,0.7); font-size: 14px; margin-bottom: 16px; }
+  .game-play-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 100px;
+    padding: 10px 24px;
+    font-size: 15px;
+    font-family: 'Baloo Bhaijaan 2', cursive;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    color: #fff;
+    width: fit-content;
+    backdrop-filter: blur(10px);
+  }
+  .game-play-btn:hover {
+    background: rgba(255,255,255,0.35);
+    transform: scale(1.05);
+  }
+
+  /* ===== LIVE QUIZ INTERACTIVE ===== */
+  .quiz-widget {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    padding: 40px;
+    max-width: 700px;
+    margin: 60px auto 0;
+    backdrop-filter: blur(15px);
+  }
+  .quiz-q {
+    font-family: 'Baloo Bhaijaan 2', cursive;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 28px;
+    text-align: center;
+  }
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .quiz-opt {
+    background: rgba(255,255,255,0.06);
+    border: 2px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Baloo Bhaijaan 2', cursive;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .quiz-opt:hover { border-color: var(--nebula-cyan); background: rgba(0,229,255,0.1); transform: scale(1.03); }
+  .quiz-opt.correct { border-color: var(--nebula-green) !important; background: rgba(0,255,157,0.2) !important; animation: pop 0.3s ease; }
+  .quiz-opt.wrong { border-color: #ff4757 !important; background: rgba(255,71,87,0.2) !important; animation: shake 0.3s ease; }
+  @keyframes pop { 0%,100% { transform:scale(1); } 50% { transform:scale(1.08); } }
+  @keyframes shake { 0%,100% { transform:translateX(0); } 25% { transform:translateX(-8px); } 75% { transform:translateX(8px); } }
+  .quiz-score {
+    text-align:center;
+    font-family: 'Baloo Bhaijaan 2', cursive;
+    font-size: 16px;
+    color: rgba(255,255,255,0.6);
+  }
+  .quiz-score span { color: var(--star); font-size: 22px; font-weight: 900; }
+
+  /* ===== PRICING ===== */
+  #pricing { background: linear-gradient(180deg, transparent, rgba(255,61,160,0.05), transparent); }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .pricing-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 28px;
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+    backdrop-filter: blur(10px);
+    text-align: center;
+  }
+  .pricing-card.featured {
+    border-color: var(--nebula-pink);
+    background: linear-gradient(135deg, rgba(108,47,247,0.15), rgba(255,61,160,0.1));
+    transform: scale(1.05);
+    box-shadow: 0 0 60px rgba(255,61,160,0.25);
+  }
+  .pricing-card:hover { transform: translateY(-8px); }
+  .pricing-card.featured:hover { transform: scale(1.05) translateY(-8px); }
+
+  .pricing-badge {
+    position:absolute;
+    top:-1px; right:30px;
+    background: linear-gradient(135deg, var(--nebula-purple), var(--nebula-pink));
+    border-radius: 0 0 16px 16px;
+    padding: 6px 20px;
+    font-size: 12px;
+    font-family: 'Baloo Bhaijaan 2', cursive;
+    font-weight: 700;
+  }
+
+  .pricing-icon { font-size: 60px; margin-bottom: 16px; }
+  .pricing-name {
+    font-family: 'Baloo Bhaijaan 2', cursive;
+    font-size: 24px;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+  .pricing-desc { color: rgba(255,255,255,0.55); font-size: 14px; margin-bottom: 28px; }
+
+  .pricing-amount {
+    margin-bottom: 32px;
+  }
+  .pricing-amount .currency { font-size: 18px; color: rgba(255,255,255,0.7); vertical-align: top; margin-top: 10px; display: inline-block; }
+  .pricing-amount .amount {
+    font-family: 'Fredoka One', cursive;
+    font-size: 64px;
+    background: linear-gradient(135deg, #fff, var(--nebula-cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+  }
+  .pricing-amount .period { color: rgba(255,255,255,0.5); font-size: 14px; }
+  .pricing-amount .save {
+    display: inline-block;
+    background: rgba(0,255,157,0.15);
+    border: 1px solid rgba(0,255,157,0.4);
+    color: var(--nebula-green);
+    border-radius: 100px;
+    padding: 2px 12px;
+    font-size: 12px;
+    margin-top: 4px;
+    font-family: 'Baloo Bhaijaan 2', cursive;
+  }
+
+  .pricing-features { list-style:none; text-align:right; margin-bottom: 32px; }
+  .pricing-features li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 14px;
+    color: rgba(255,255,255,0.8);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pricing-features li .check { color: var(--nebula-green); font-size: 16px; }
+  .pricing-features li .cross { color: rgba(255,255,255,0.3); font-size: 16px; }
+
+  .pricing-btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 16px;
+    font-size: 17px;
+    font-family: 'Baloo Bhaijaan 2', cursive;
+    font-weight: 800;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s;
+  }
+  .pricing-btn.primary-btn {
+    background: linear-gradient(135deg, var(--nebula-purple), var(--nebula-pink));
+    color: #fff;
+    box-shadow: 0 8px 30px rgba(255,61,160,0.4);
+  }
+  .pricing-btn.primary-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(255,61,160,0.6); }
+  .pricing-btn.outline-btn {
+    background: transparent;
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.2);
+  }
+  .pricing-btn.outline-btn:hover { border-color: var(--nebula-cyan); color: var(--nebula-cyan); }
+
+  /* ===== PAYMENT MODAL ===== */
+  .modal-overlay {
+    position: fixed; inset:0; z-index: 200;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .modal-overlay.active { opacity:1; pointer-events:all; }
+
+  .modal {
+    background: linear-gradient(135deg, #0f1035, #1a0533);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 32px;
+    padding: 50px 40px;
+    max-width: 550px;
+    width: 100%;
+    position: relative;
+    animation: modal-in 0.4s ease;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  @keyframes modal-in { from { transform: scale(0.9) translateY(20px); opacity:0; } to { transform: scale(1) translateY(0); opacity:1; } }
+
+  .modal-close {
+    position: absolute;
+    top: 20px; left: 20px;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .modal-close:hover { background: rgba(255,255,255,0.2); }
+
+  .modal-title {
+    font-family: 'Baloo Bhaijaan 2', cursive;
+    font-size: 28px;
+    font-weight: 900;
+    margin-bottom: 6px;
+    text-align: center;
+  }
+  .modal-sub { color: rgba(255,255,255,0.55); text-align:center; font-size:14px; margin-bottom:32px; }
+
+  .modal-plan-selected {
+    background: rgba(108,47,247,0.15);
+    border: 1px solid rgba(108,47,247,0.4);
+    border-radius: 16px;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+  }
+  .modal-plan-selected .plan-name { font-family: 'Baloo Bhaijaan 2', cursive; font-weight: 800; font-size: 16px; }
+  .modal-plan-selected .plan-price { font-family: 'Fredoka One', cursive; font-size: 22px; color: var(--nebula-cyan); }
+
+  .form-group { margin-bottom: 18px; }
+  .form-group label {
+    display:block;
+    font-size:13px;
+    color:rgba(255,255,255,0.6);
+    margin-bottom:8px;
+    font-family: 'Baloo Bhaijaan 2', cursive;
+  }
+  .form-group input, .form-group select {
+    width:100%;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 14px 18px;
+    color: #fff;
+    font-size:15px;
+    font-family: 'Tajawal', sans-serif;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: var(--nebula-purple); }
+  .form-group input::placeholder { color: rgba(255,255,255,0.3); }
+
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+
+  .card-icons { display:flex; gap:8px; margin-bottom:8px; }
+  .card-icon {
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 20px;
+  }
+
+  .pay-btn {
+    width:100%;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--nebula-purple), var(--nebula-pink));
+    border: none;
+    border-radius: 16px;
+    color:#fff;
+    font-size:18px;
+    font-family: 'Baloo Bhaijaan 2', cursive;
+    font-weight:900;
+    cursor:pointer;
+    margin-top:8px;
+    box-shadow: 0 8px 30px rgba(255,61,160,0.4);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .pay-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(255,61,160,0.6); }
+  .pay-secure { text-align:center; font-size:12px; color:rgba(255,255,255,0.4); margin-top:12px; }
+
+  /* SUCCESS STATE */
+  .success-state {
+    display:none;
+    text-align:center;
+    padding: 20px;
+  }
+  .success-state.show { display:block; animation: pop 0.5s ease; }
+  .success-icon { font-size: 80px; margin-bottom: 20px; }
+  .success-title { font-family:'Baloo Bhaijaan 2',cursive; font-size:28px; font-weight:900; margin-bottom:10px; color: var(--nebula-green); }
+  .success-msg { color:rgba(255,255,255,0.6); font-size:15px; line-height:1.7; }
+
+  /* ===== ANIMATION PREVIEW ===== */
+  #animation { background: linear-gradient(180deg, transparent, rgba(108,47,247,0.08), transparent); }
+
+  .anim-showcase {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  @media (max-width: 900px) { .anim-showcase { grid-template-columns: 1fr; } }
+
+  .anim-player {
+    background: #000;
+    border-radius: 24px;
+    overflow: hidden;
+    aspect-ratio: 16/9;
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 0 80px rgba(108,47,247,0.3);
+  }
+
+  /* ANIMATED SCENE */
+  .anim-scene {
+    width:100%; height:100%;
+    background: linear-gradient(180deg, #1a0a4e 0%, #0d1f6b 50%, #2a4080 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Stars in scene */
+  .scene-stars { position:absolute; inset:0; }
+  .s-star {
+    position:absolute;
+    background:#fff;
+    border-radius:50%;
+    animation: twinkle 2s ease-in-out infinite;
+  }
+
+  /* Ground */
+  .scene-ground {
+    position:absolute;
+    bottom:0; left:0; right:0;
+    height: 30%;
+    background: linear-gradient(180deg, #1a3a1a, #0a2a0a);
+    border-top: 2px solid #2d5a2d;
+  }
+
+  /* Moon */
+  .scene-moon {
+    position:absolute;
+    top:15%; right:15%;
+    width:80px; height:80px;
+    background: radial-gradient(circle at 35% 35%, #fffde7, #f9a825);
+    border-radius:50%;
+    box-shadow: 0 0 40px rgba(255,235,59,0.6);
+    animation: float-moon 5s ease-in-out infinite;
+  }
+  @keyframes float-moon {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* Rocket */
+  .scene-rocket {
+    position:absolute;
+    font-size:40px;
+    animation: rocket-fly 6s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px rgba(255,150,50,0.8));
+  }
+  @keyframes rocket-fly {
+    0% { transform: translate(10%, 60%) rotate(-45deg); }
+    50% { transform: translate(70%, 20%) rotate(-45deg); }
+    100% { transform: translate(10%, 60%) rotate(-45deg); }
+  }
+
+  /* Nebras character */
+  .scene-char {
+    position:absolute;
+    bottom: 30%;
+    left: 10%;
+    font-size:50px;
+    animation: bounce-char 1.5s ease-in-out infinite;
+  }
+  @keyframes bounce-char {
+    0%,100% { transform: translateY(0) scaleX(1); }
+    50% { transform: translateY(-15px) scaleX(1.1); }
+  }
+
+  /* Stars falling */
+  .falling-star {
+    position:absolute;
+    font-size:18px;
+    animation: fall-star 4s linear infinite;
+    opacity:0;
+  }
+  @keyframes fall-star {
+    0% { transform: translateY(-50px) translateX(0) rotate(0deg); opacity:1; }
+    100% { transform: translateY(100vh) translateX(30px) rotate(360deg); opacity:0; }
+  }
+
+  .play-overlay {
+    position:absolute; inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: rgba(0,0,0,0.2);
+    transition: background 0.3s;
+    cursor:pointer;
+  }
+  .play-overlay:hover { background: rgba(0,0,0,0.1); }
+  .play-btn-big {
+    width:70px; height:70px;
+    background: rgba(255,255,255,0.9);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    box-shadow: 0 0 40px rgba(255,255,255,0.5);
+    transition: all 0.3s;
+    padding-right: 4px;
+  }
+  .play-overlay:hover .play-btn-big { transform:scale(1.15); box-shadow: 0 0 60px rgba(255,255,255,0.7); }
+
+  .episode-list { display:flex; flex-direction:column; gap:14px; }
+  .ep-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 16px 20px;
+    display:flex;
+    gap:16px;
+    align-items:center;
+    cursor:pointer;
+    transition: all 0.3s;
+  }
+  .ep-item:hover { border-color: var(--nebula-purple); background: rgba(108,47,247,0.1); }
+  .ep-item.active { border-color: var(--nebula-cyan); background: rgba(0,229,255,0.08); }
+  .ep-num {
+    font-family: 'Fredoka One', cursive;
+    font-size: 22px;
+    color: rgba(255,255,255,0.3);
+    min-width:35px;
+  }
+  .ep-info { flex:1; }
+  .ep-title { font-family:'Baloo Bhaijaan 2', cursive; font-weight:800; font-size:15px; margin-bottom:4px; }
+  .ep-meta { font-size:12px; color:rgba(255,255,255,0.45); }
+  .ep-duration {
+    font-family:'Fredoka One', cursive;
+    color:rgba(255,255,255,0.4);
+    font-size:14px;
+  }
+  .ep-lock { color: var(--star); font-size:16px; }
+
+  /* ===== LEADERBOARD ===== */
+  .leaderboard {
+    max-width: 700px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+  }
+  .lb-header {
+    background: linear-gradient(135deg, rgba(108,47,247,0.3), rgba(255,61,160,0.2));
+    padding: 20px 28px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .lb-header h3 { font-family:'Baloo Bhaijaan 2',cursive; font-size:20px; font-weight:800; }
+  .lb-row {
+    padding: 16px 28px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    transition: background 0.2s;
+  }
+  .lb-row:hover { background: rgba(255,255,255,0.03); }
+  .lb-rank {
+    font-family:'Fredoka One',cursive;
+    font-size:22px;
+    min-width:40px;
+    text-align:center;
+  }
+  .lb-rank.gold { color: #ffd700; }
+  .lb-rank.silver { color: #c0c0c0; }
+  .lb-rank.bronze { color: #cd7f32; }
+  .lb-avatar { font-size:32px; }
+  .lb-name { flex:1; font-family:'Baloo Bhaijaan 2',cursive; font-weight:700; font-size:16px; }
+  .lb-score {
+    font-family:'Fredoka One',cursive;
+    color: var(--star);
+    font-size:18px;
+  }
+  .lb-badge { font-size:20px; }
+
+  /* ===== NEWSLETTER ===== */
+  .newsletter-section {
+    padding: 80px 40px;
+    text-align:center;
+    background: linear-gradient(135deg, rgba(108,47,247,0.1), rgba(255,61,160,0.08));
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .newsletter-title {
+    font-family:'Baloo Bhaijaan 2',cursive;
+    font-size: clamp(28px,5vw,48px);
+    font-weight:900;
+    margin-bottom:12px;
+  }
+  .newsletter-sub { color:rgba(255,255,255,0.6); font-size:16px; margin-bottom:32px; }
+  .newsletter-form {
+    display:flex;
+    gap:12px;
+    max-width:500px;
+    margin:0 auto;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .newsletter-form input {
+    flex:1;
+    min-width:250px;
+    background:rgba(255,255,255,0.07);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:16px;
+    padding:16px 20px;
+    color:#fff;
+    font-size:15px;
+    font-family:'Tajawal',sans-serif;
+    outline:none;
+  }
+  .newsletter-form button {
+    background: linear-gradient(135deg, var(--nebula-purple), var(--nebula-pink));
+    border:none;
+    border-radius:16px;
+    padding:16px 32px;
+    color:#fff;
+    font-size:16px;
+    font-family:'Baloo Bhaijaan 2',cursive;
+    font-weight:800;
+    cursor:pointer;
+    transition:all 0.3s;
+  }
+  .newsletter-form button:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(255,61,160,0.4); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    padding: 60px 40px 30px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 50px;
+  }
+  @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+  .footer-brand .footer-desc { color:rgba(255,255,255,0.5); font-size:14px; line-height:1.7; margin-top:16px; }
+  .footer-socials { display:flex; gap:12px; margin-top:20px; }
+  .social-btn {
+    width:40px; height:40px;
+    background:rgba(255,255,255,0.07);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:12px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:18px;
+    cursor:pointer;
+    transition:all 0.2s;
+    text-decoration:none;
+    color:#fff;
+  }
+  .social-btn:hover { background:rgba(255,255,255,0.15); transform:translateY(-2px); }
+  .footer-col h4 { font-family:'Baloo Bhaijaan 2',cursive; font-weight:800; margin-bottom:16px; font-size:16px; }
+  .footer-col a { display:block; color:rgba(255,255,255,0.5); text-decoration:none; font-size:14px; margin-bottom:10px; transition:color 0.2s; }
+  .footer-col a:hover { color:#fff; }
+  .footer-bottom {
+    max-width:1200px;
+    margin:0 auto;
+    padding-top:24px;
+    border-top:1px solid rgba(255,255,255,0.06);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .footer-bottom p { color:rgba(255,255,255,0.35); font-size:13px; }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeInDown { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes fadeInUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal { opacity:0; transform:translateY(40px); transition: all 0.8s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:768px) {
+    nav { padding: 12px 20px; }
+    .nav-links { display:none; }
+    section { padding: 70px 20px; }
+    .hero-stats { gap:24px; }
+    .quiz-options { grid-template-columns:1fr; }
+    .sections-grid { grid-template-columns:1fr; }
+  }
+
+  /* ===== CUSTOM SCROLLBAR ===== */
+  ::-webkit-scrollbar { width:6px; }
+  ::-webkit-scrollbar-track { background:#0b0d2e; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(var(--nebula-purple), var(--nebula-pink)); border-radius:3px; }
+
+  /* PROGRESS BAR */
+  .progress-bar {
+    position:fixed;
+    top:0; left:0;
+    height:3px;
+    background: linear-gradient(90deg, var(--nebula-purple), var(--nebula-pink), var(--nebula-cyan));
+    z-index:999;
+    transition: width 0.1s;
+    box-shadow: 0 0 10px rgba(255,61,160,0.5);
+  }
+
+  /* NOTIFICATION TOAST */
+  .toast {
+    position:fixed;
+    bottom:30px;
+    right:30px;
+    background: linear-gradient(135deg, #0f1035, #1a0533);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius:16px;
+    padding:16px 24px;
+    z-index:300;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    transform: translateY(100px);
+    opacity:0;
+    transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
+    max-width:300px;
+  }
+  .toast.show { transform:translateY(0); opacity:1; }
+  .toast-icon { font-size:28px; }
+  .toast-text { font-family:'Baloo Bhaijaan 2',cursive; font-size:14px; font-weight:700; }
+</style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar" id="progress"></div>
+
+<!-- CURSOR -->
+<div class="cursor-star" id="cursor">⭐</div>
+
+<!-- STARS BACKGROUND -->
+<div class="stars-bg"></div>
+
+<!-- PLANETS -->
+<div class="planet planet-1"></div>
+<div class="planet planet-2"></div>
+<div class="planet planet-3"></div>
+
+<!-- SHOOTING STARS -->
+<div class="shoot"></div>
+<div class="shoot"></div>
+<div class="shoot"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="toast-icon">🎉</div>
+  <div class="toast-text">يمكنك تجربة المسابقة مجاناً!</div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="payForm">
+      <div style="text-align:center;margin-bottom:8px;font-size:48px">🚀</div>
+      <div class="modal-title">ابدأ رحلتك مع نبراس تون</div>
+      <div class="modal-sub">احصل على وصول كامل لجميع الأقسام والمحتوى</div>
+
+      <div class="modal-plan-selected">
+        <div>
+          <div class="plan-name" id="modalPlanName">الخطة السنوية</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.4);margin-top:2px">وصول كامل لمدة سنة</div>
+        </div>
+        <div class="plan-price" id="modalPlanPrice">199 ريال</div>
+      </div>
+
+      <div class="form-group">
+        <label>الاسم الكامل</label>
+        <input type="text" placeholder="محمد أحمد">
+      </div>
+      <div class="form-group">
+        <label>البريد الإلكتروني</label>
+        <input type="email" placeholder="example@email.com" dir="ltr">
+      </div>
+      <div class="form-group">
+        <div class="card-icons">
+          <div class="card-icon">💳</div>
+          <div class="card-icon">🏦</div>
+          <div class="card-icon">📱</div>
+        </div>
+        <label>رقم البطاقة</label>
+        <input type="text" placeholder="•••• •••• •••• ••••" dir="ltr" maxlength="19" id="cardNum">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>تاريخ الانتهاء</label>
+          <input type="text" placeholder="MM / YY" dir="ltr" maxlength="7">
+        </div>
+        <div class="form-group">
+          <label>CVV</label>
+          <input type="text" placeholder="•••" dir="ltr" maxlength="3">
+        </div>
+      </div>
+
+      <button class="pay-btn" onclick="processPayment()">
+        🔐 اشترك الآن وابدأ التعلم
+      </button>
+      <div class="pay-secure">🛡️ مدفوعاتك آمنة ومشفرة بالكامل</div>
+    </div>
+
+    <div class="success-state" id="successState">
+      <div class="success-icon">🎊</div>
+      <div class="success-title">مرحباً بك في نبراس تون!</div>
+      <div class="success-msg">تم تفعيل اشتراكك بنجاح! يمكنك الآن الاستمتاع بجميع الأقسام والمحتوى التعليمي الرائع. استعد لرحلة تعلم ممتعة! 🚀✨</div>
+      <div style="margin-top:24px;">
+        <button class="btn-primary" style="display:inline-block" onclick="closeModal()"><span>ابدأ الاستكشاف!</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WRAPPER -->
+<div class="wrapper">
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="#" class="logo">
+      <div class="logo-icon">🌟</div>
+      <div class="logo-text">
+        <div class="logo-ar">نبراس تون</div>
+        <div class="logo-en">NEBRAS-TOON</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#sections">الأقسام</a></li>
+      <li><a href="#animation">الانيماشن</a></li>
+      <li><a href="#games">الألعاب</a></li>
+      <li><a href="#pricing">الاشتراك</a></li>
+      <li><a href="#" class="nav-cta" onclick="openModal('yearly');return false;">اشترك الآن ✨</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-chars">
+      <div class="char">🦁</div>
+      <div class="char">🐬</div>
+      <div class="char">🦄</div>
+      <div class="char">🐉</div>
+      <div class="char">⭐</div>
+      <div class="char">🌈</div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span>🔴</span> البث المباشر للموسم الجديد متاح الآن
+      </div>
+      <h1 class="hero-title">
+        <span class="line1">نبراس تون</span>
+        <span class="line2">Nebras-Toon</span>
+      </h1>
+      <p class="hero-desc">
+        عالمك التعليمي اللانهائي من الانيماشن الرائع والألعاب الممتعة والمسابقات المثيرة 🌌 تجربة لا تنسى للصغار والكبار!
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">+500</div>
+          <div class="stat-label">حلقة انيماشن</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">+80</div>
+          <div class="stat-label">لعبة تفاعلية</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">+50K</div>
+          <div class="stat-label">مشترك سعيد</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">12</div>
+          <div class="stat-label">قسم متنوع</div>
+        </div>
+      </div>
+
+      <div class="hero-buttons">
+        <button class="btn-primary" onclick="openModal('yearly')"><span>🚀 ابدأ رحلتك الآن</span></button>
+        <button class="btn-secondary" onclick="document.getElementById('animation').scrollIntoView({behavior:'smooth'})">▶️ شاهد مقتطفاً</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTIONS -->
+  <section id="sections">
+    <div class="section-title reveal">
+      <div class="section-label">🗺️ استكشف الأقسام</div>
+      <h2>عالم كامل من المحتوى<br><span style="background:linear-gradient(90deg,var(--nebula-pink),var(--nebula-cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">ينتظرك هنا!</span></h2>
+      <p>كل قسم مصمم بعناية ليكون ممتعاً وتعليمياً في نفس الوقت. بعض الأقسام متاحة مجاناً!</p>
+    </div>
+
+    <div class="sections-grid">
+      <!-- FREE -->
+      <div class="section-card reveal" style="--card-grad:linear-gradient(135deg,#6C2FF7,#00E5FF);--card-color:#6C2FF7">
+        <div class="card-glow" style="--card-color:rgba(108,47,247,0.3)"></div>
+        <div class="card-lock free">✅ مجاني</div>
+        <span class="card-emoji">🎬</span>
+        <div class="card-title">نبراس الفضاء 🌌</div>
+        <div class="card-desc">مغامرات كونية رائعة مع نبراس وأصدقائه في رحلات عبر الكواكب والمجرات. تعلم علوم الفضاء بشكل ممتع!</div>
+        <div class="card-tags">
+          <span class="tag">علوم</span>
+          <span class="tag">فضاء</span>
+          <span class="tag">مغامرة</span>
+        </div>
+        <div class="card-preview" style="background:linear-gradient(90deg,#6C2FF7,#00E5FF)"></div>
+      </div>
+
+      <!-- PREMIUM -->
+      <div class="section-card locked reveal" style="--card-grad:linear-gradient(135deg,#FF3DA0,#FF7A00);--card-color:#FF3DA0">
+        <div class="card-glow"></div>
+        <div class="card-lock premium">⭐ بريميوم</div>
+        <div class="locked-overlay">
+          <div class="lock-icon">🔐</div>
+          <p>اشترك للوصول الكامل</p>
+          <button class="btn-primary" style="font-size:14px;padding:10px 20px" onclick="openModal('monthly')"><span>اشترك الآن</span></button>
+        </div>
+        <span class="card-emoji">🧪</span>
+        <div class="card-title">مختبر نبراس 🔬</div>
+        <div class="card-desc">تجارب علمية مذهلة وتفاعلية! شاهد كيف يعمل العالم من حولك من خلال انيماشن ثلاثي الأبعاد مبهر.</div>
+        <div class="card-tags">
+          <span class="tag">كيمياء</span>
+          <span class="tag">فيزياء</span>
+          <span class="tag">تجارب</span>
+        </div>
+        <div class="card-preview" style="background:linear-gradient(90deg,#FF3DA0,#FF7A00)"></div>
+      </div>
+
+      <div class="section-card locked reveal" style="--card-grad:linear-gradient(135deg,#00FF9D,#00E5FF);--card-color:#00FF9D">
+        <div class="card-glow"></div>
+        <div class="card-lock premium">⭐ بريميوم</div>
+        <div class="locked-overlay">
+          <div class="lock-icon">🔐</div>
+          <p>اشترك للوصول الكامل</p>
+          <button class="btn-primary" style="font-size:14px;padding:10px 20px" onclick="openModal('monthly')"><span>اشترك الآن</span></button>
+        </div>
+        <span class="card-emoji">🎮</span>
+        <div class="card-title">ألعاب التعلم 🏆</div>
+        <div class="card-desc">أكثر من 80 لعبة تعليمية تفاعلية في الرياضيات واللغة العربية والإنجليزية والتفكير المنطقي.</div>
+        <div class="card-tags">
+          <span class="tag">رياضيات</span>
+          <span class="tag">لغات</span>
+          <span class="tag">منطق</span>
+        </div>
+        <div class="card-preview" style="background:linear-gradient(90deg,#00FF9D,#00E5FF)"></div>
+      </div>
+
+      <!-- FREE 2 -->
+      <div class="section-card reveal" style="--card-grad:linear-gradient(135deg,#FFD700,#FF7A00);--card-color:#FFD700">
+        <div class="card-glow"></div>
+        <div class="card-lock free">✅ مجاني</div>
+        <span class="card-emoji">📖</span>
+        <div class="card-title">قصص نبراس 📚</div>
+        <div class="card-desc">قصص شيقة ومسلية بالانيماشن للصغار والكبار. كل أسبوع قصة جديدة من ثقافات العالم!</div>
+        <div class="card-tags">
+          <span class="tag">قصص</span>
+          <span class="tag">ثقافة</span>
+          <span class="tag">أسبوعي</span>
+        </div>
+        <div class="card-preview" style="background:linear-gradient(90deg,#FFD700,#FF7A00)"></div>
+      </div>
+
+      <div class="section-card locked reveal" style="--card-grad:linear-gradient(135deg,#FF3DA0,#6C2FF7);--card-color:#FF3DA0">
+        <div class="card-glow"></div>
+        <div class="card-lock premium">⭐ بريميوم</div>
+        <div class="locked-overlay">
+          <div class="lock-icon">🔐</div>
+          <p>اشترك للوصول الكامل</p>
+          <button class="btn-primary" style="font-size:14px;padding:10px 20px" onclick="openModal('monthly')"><span>اشترك الآن</span></button>
+        </div>
+        <span class="card-emoji">🎨</span>
+        <div class="card-title">أكاديمية الرسم 🖌️</div>
+        <div class="card-desc">تعلم الرسم والتصميم مع دروس انيماشن تفاعلية. من المبتدئين للمحترفين!</div>
+        <div class="card-tags">
+          <span class="tag">فن</span>
+          <span class="tag">إبداع</span>
+          <span class="tag">تصميم</span>
+        </div>
+        <div class="card-preview" style="background:linear-gradient(90deg,#FF3DA0,#6C2FF7)"></div>
+      </div>
+
+      <div class="section-card locked reveal" style="--card-grad:linear-gradient(135deg,#00E5FF,#00FF9D);--card-color:#00E5FF">
+        <div class="card-glow"></div>
+        <div class="card-lock premium">⭐ بريميوم</div>
+        <div class="locked-overlay">
+          <div class="lock-icon">🔐</div>
+          <p>اشترك للوصول الكامل</p>
+          <button class="btn-primary" style="font-size:14px;padding:10px 20px" onclick="openModal('monthly')"><span>اشترك الآن</span></button>
+        </div>
+        <span class="card-emoji">🌍</span>
+        <div class="card-title">جغرافيا مع نبراس 🗺️</div>
+        <div class="card-desc">جولات افتراضية حول العالم! تعرف على الدول والشعوب والثقافات من خلال انيماشن ثلاثي الأبعاد.</div>
+        <div class="card-tags">
+          <span class="tag">جغرافيا</span>
+          <span class="tag">ثقافات</span>
+          <span class="tag">تاريخ</span>
+        </div>
+        <div class="card-preview" style="background:linear-gradient(90deg,#00E5FF,#00FF9D)"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANIMATION SECTION -->
+  <section id="animation">
+    <div class="section-title reveal">
+      <div class="section-label">🎬 انيماشن تعليمي</div>
+      <h2>محتوى انيماشن<br><span style="background:linear-gradient(90deg,var(--nebula-purple),var(--nebula-cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">لا مثيل له!</span></h2>
+      <p>أكثر من 500 حلقة أنيماشن عالية الجودة. جديد كل أسبوع!</p>
+    </div>
+
+    <div class="anim-showcase reveal">
+      <div class="anim-player">
+        <div class="anim-scene" id="animScene">
+          <!-- Stars in scene -->
+          <div class="scene-stars" id="sceneStars"></div>
+
+          <!-- Moon -->
+          <div class="scene-moon"></div>
+
+          <!-- Rocket -->
+          <div class="scene-rocket">🚀</div>
+
+          <!-- Ground -->
+          <div class="scene-ground"></div>
+
+          <!-- Character -->
+          <div class="scene-char">🌟</div>
+
+          <!-- Falling stars -->
+          <div class="falling-star" style="left:20%;animation-delay:0s">⭐</div>
+          <div class="falling-star" style="left:50%;animation-delay:1.5s">🌟</div>
+          <div class="falling-star" style="left:75%;animation-delay:3s">✨</div>
+        </div>
+        <div class="play-overlay" id="playOverlay" onclick="togglePlay()">
+          <div class="play-btn-big" id="playBtn">▶</div>
+        </div>
+      </div>
+
+      <div class="episode-list">
+        <div style="font-family:'Baloo Bhaijaan 2',cursive;font-weight:800;font-size:18px;margin-bottom:8px;">📺 قائمة الحلقات</div>
+        <div class="ep-item active">
+          <div class="ep-num">01</div>
+          <div class="ep-info">
+            <div class="ep-title">نبراس يصل القمر 🌙</div>
+            <div class="ep-meta">الموسم 1 • حلقة 1</div>
+          </div>
+          <div class="ep-duration">12:34</div>
+        </div>
+        <div class="ep-item" onclick="showToast('🔓','متاحة للمشتركين!')">
+          <div class="ep-num">02</div>
+          <div class="ep-info">
+            <div class="ep-title">المريخ والكائنات الصغيرة 👽</div>
+            <div class="ep-meta">الموسم 1 • حلقة 2</div>
+          </div>
+          <div class="ep-lock">🔒</div>
+        </div>
+        <div class="ep-item" onclick="showToast('🔓','متاحة للمشتركين!')">
+          <div class="ep-num">03</div>
+          <div class="ep-info">
+            <div class="ep-title">رحلة إلى الشمس ☀️</div>
+            <div class="ep-meta">الموسم 1 • حلقة 3</div>
+          </div>
+          <div class="ep-lock">🔒</div>
+        </div>
+        <div class="ep-item" onclick="showToast('🔓','متاحة للمشتركين!')">
+          <div class="ep-num">04</div>
+          <div class="ep-info">
+            <div class="ep-title">أسرار المجرة اللبنية 🌌</div>
+            <div class="ep-meta">الموسم 1 • حلقة 4</div>
+          </div>
+          <div class="ep-lock">🔒</div>
+        </div>
+        <div class="ep-item" onclick="showToast('🔓','متاحة للمشتركين!')">
+          <div class="ep-num">05</div>
+          <div class="ep-info">
+            <div class="ep-title">اكتشاف الكوكب الجديد 🪐</div>
+            <div class="ep-meta">الموسم 1 • حلقة 5</div>
+          </div>
+          <div class="ep-lock">🔒</div>
+        </div>
+        <button class="btn-primary" style="margin-top:8px;font-size:15px;padding:14px 28px" onclick="openModal('yearly')"><span>🎬 شاهد كل الحلقات</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAMES -->
+  <section id="games">
+    <div class="section-title reveal">
+      <div class="section-label">🎮 ألعاب تفاعلية</div>
+      <h2>العب وتعلم<br><span style="background:linear-gradient(90deg,var(--nebula-green),var(--nebula-cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">في آنٍ واحد!</span></h2>
+      <p>ألعاب وتحديات ذكية تجعل التعلم أكثر متعة وإثارة</p>
+    </div>
+
+    <div class="games-showcase reveal">
+      <!-- QUIZ GAME -->
+      <div class="game-card large">
+        <div class="game-bg" style="--g-bg:linear-gradient(135deg,#1a0a4e,#0d3a6b)">
+          <div class="quiz-dots" id="quizDots"></div>
+        </div>
+        <div class="game-content">
+          <div class="game-badge">🧠 مسابقة يومية</div>
+          <div class="game-title">مسابقة نبراس اليومية ⚡</div>
+          <div class="game-desc">10 أسئلة جديدة كل يوم في مختلف المجالات. تنافس مع أصدقائك واحصل على نقاط!</div>
+        </div>
+      </div>
+
+      <!-- PUZZLE -->
+      <div class="game-card" onclick="showToast('🧩','جاري تحميل اللعبة...')">
+        <div class="game-bg" style="--g-bg:linear-gradient(135deg,#0a3a1a,#0d5a3a)">
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:100px;opacity:0.15">🧩</div>
+        </div>
+        <div class="game-content">
+          <div class="game-badge">🔒 بريميوم</div>
+          <div class="game-title">بازل الكون 🌌</div>
+          <div class="game-desc">ركّب أجزاء الكون وتعلم عن الفضاء!</div>
+          <div class="game-play-btn">▶ العب</div>
+        </div>
+      </div>
+
+      <!-- RACE -->
+      <div class="game-card" onclick="showToast('🏎️','جاري تحميل اللعبة...')">
+        <div class="game-bg" style="--g-bg:linear-gradient(135deg,#3a1a0a,#6b2d0d)">
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:100px;opacity:0.15">🏎️</div>
+        </div>
+        <div class="game-content">
+          <div class="game-badge">🔒 بريميوم</div>
+          <div class="game-title">سباق الأرقام 🔢</div>
+          <div class="game-desc">تسابق في حل الأرقام والرياضيات!</div>
+          <div class="game-play-btn">▶ العب</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIVE QUIZ -->
+    <div class="quiz-widget reveal">
+      <div style="text-align:center;margin-bottom:8px;font-size:13px;color:rgba(255,255,255,0.5);font-family:'Baloo Bhaijaan 2',cursive;">🎯 جرب مسابقة مجانية!</div>
+      <div class="quiz-q" id="quizQuestion">من هو أكبر كوكب في المجموعة الشمسية؟ 🪐</div>
+      <div class="quiz-options" id="quizOptions">
+        <div class="quiz-opt" onclick="answerQuiz(this,false)">🔴 المريخ</div>
+        <div class="quiz-opt" onclick="answerQuiz(this,true)">🪐 المشتري</div>
+        <div class="quiz-opt" onclick="answerQuiz(this,false)">🔵 نبتون</div>
+        <div class="quiz-opt" onclick="answerQuiz(this,false)">⭐ الشمس (ليست كوكباً)</div>
+      </div>
+      <div class="quiz-score">نقاطك: <span id="quizScore">0</span> ⭐</div>
+    </div>
+  </section>
+
+  <!-- LEADERBOARD -->
+  <section style="padding-top:20px">
+    <div class="section-title reveal">
+      <div class="section-label">🏆 لوحة الشرف</div>
+      <h2>أبطال نبراس تون</h2>
+      <p>أعلى المشتركين نقاطاً هذا الأسبوع</p>
+    </div>
+    <div class="leaderboard reveal">
+      <div class="lb-header">
+        <h3>🏆 المتصدرون - مايو 2025</h3>
+        <div style="font-size:13px;color:rgba(255,255,255,0.5);font-family:'Baloo Bhaijaan 2',cursive;">يُحدَّث كل أسبوع</div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank gold">1</div>
+        <div class="lb-avatar">👧</div>
+        <div class="lb-name">سارة المحمد</div>
+        <div class="lb-score">9,840 ⭐</div>
+        <div class="lb-badge">🥇</div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank silver">2</div>
+        <div class="lb-avatar">👦</div>
+        <div class="lb-name">عمر الخالد</div>
+        <div class="lb-score">8,215 ⭐</div>
+        <div class="lb-badge">🥈</div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank bronze">3</div>
+        <div class="lb-avatar">👩</div>
+        <div class="lb-name">ريم العنزي</div>
+        <div class="lb-score">7,650 ⭐</div>
+        <div class="lb-badge">🥉</div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank" style="color:rgba(255,255,255,0.5)">4</div>
+        <div class="lb-avatar">🧑</div>
+        <div class="lb-name">فيصل الزهراني</div>
+        <div class="lb-score">6,990 ⭐</div>
+        <div class="lb-badge">🎖️</div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank" style="color:rgba(255,255,255,0.5)">5</div>
+        <div class="lb-avatar">👦</div>
+        <div class="lb-name">محمد السعيد</div>
+        <div class="lb-score">6,340 ⭐</div>
+        <div class="lb-badge">🎖️</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="section-title reveal">
+      <div class="section-label">💰 الاشتراكات</div>
+      <h2>اختر خطتك<br><span style="background:linear-gradient(90deg,var(--star),var(--nebula-orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">وانطلق!</span></h2>
+      <p>ادفع مرة وانطلق في عالم لا نهاية له من التعلم والمتعة</p>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- FREE -->
+      <div class="pricing-card reveal">
+        <div class="pricing-icon">🌟</div>
+        <div class="pricing-name">المجاني</div>
+        <div class="pricing-desc">ابدأ رحلتك مجاناً</div>
+        <div class="pricing-amount">
+          <span class="currency">ر.س</span>
+          <span class="amount">0</span>
+          <div class="period">للأبد 🎉</div>
+        </div>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span> قسمان مجانيان</li>
+          <li><span class="check">✓</span> 5 حلقات انيماشن</li>
+          <li><span class="check">✓</span> مسابقة يومية واحدة</li>
+          <li><span class="cross">✗</span> الألعاب المتقدمة</li>
+          <li><span class="cross">✗</span> لوحة الشرف</li>
+          <li><span class="cross">✗</span> شهادات التعلم</li>
+        </ul>
+        <button class="pricing-btn outline-btn">ابدأ مجاناً</button>
+      </div>
+
+      <!-- MONTHLY -->
+      <div class="pricing-card reveal">
+        <div class="pricing-icon">🚀</div>
+        <div class="pricing-name">الشهري</div>
+        <div class="pricing-desc">مرونة كاملة شهر بشهر</div>
+        <div class="pricing-amount">
+          <span class="currency">ر.س</span>
+          <span class="amount">29</span>
+          <div class="period">/ شهرياً</div>
+        </div>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span> جميع الأقسام الـ12</li>
+          <li><span class="check">✓</span> +500 حلقة انيماشن</li>
+          <li><span class="check">✓</span> +80 لعبة تعليمية</li>
+          <li><span class="check">✓</span> مسابقات يومية</li>
+          <li><span class="check">✓</span> لوحة الشرف</li>
+          <li><span class="cross">✗</span> شهادات معتمدة</li>
+        </ul>
+        <button class="pricing-btn outline-btn" onclick="openModal('monthly')">اشترك شهرياً</button>
+      </div>
+
+      <!-- YEARLY - FEATURED -->
+      <div class="pricing-card featured reveal">
+        <div class="pricing-badge">الأكثر شعبية ⭐</div>
+        <div class="pricing-icon">🌈</div>
+        <div class="pricing-name">السنوي</div>
+        <div class="pricing-desc">الاختيار الأذكى والأوفر</div>
+        <div class="pricing-amount">
+          <span class="currency">ر.س</span>
+          <span class="amount">199</span>
+          <div class="period">/ سنوياً</div>
+          <div class="save">✅ وفر 43%</div>
+        </div>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span> كل مميزات الشهري</li>
+          <li><span class="check">✓</span> شهادات تعليم معتمدة 🎓</li>
+          <li><span class="check">✓</span> محتوى حصري مبكر 🔥</li>
+          <li><span class="check">✓</span> 5 حسابات للعائلة 👨‍👩‍👧‍👦</li>
+          <li><span class="check">✓</span> دعم أولوية 24/7</li>
+          <li><span class="check">✓</span> تنزيل للاستخدام بلا إنترنت</li>
+        </ul>
+        <button class="pricing-btn primary-btn" onclick="openModal('yearly')">🎉 اشترك سنوياً</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <div class="newsletter-section">
+    <div class="reveal">
+      <div style="font-size:48px;margin-bottom:16px">📬</div>
+      <div class="newsletter-title">لا تفوّت أي جديد!</div>
+      <div class="newsletter-sub">اشترك في نشرتنا وكن أول من يعرف عن المحتوى الجديد والمسابقات والعروض</div>
+      <div class="newsletter-form">
+        <input type="email" placeholder="بريدك الإلكتروني..." dir="ltr" id="emailInput">
+        <button onclick="subscribeEmail()">اشترك الآن ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="text-decoration:none;display:inline-flex">
+          <div class="logo-icon">🌟</div>
+          <div class="logo-text" style="margin-right:12px">
+            <div class="logo-ar">نبراس تون</div>
+            <div class="logo-en">NEBRAS-TOON</div>
+          </div>
+        </div>
+        <p class="footer-desc">منصة تعليمية ترفيهية عربية رائدة تجمع بين الانيماشن الإبداعي والألعاب التفاعلية لتجربة تعليمية لا تُنسى للصغار والكبار.</p>
+        <div class="footer-socials">
+          <a class="social-btn" href="#">📘</a>
+          <a class="social-btn" href="#">🐦</a>
+          <a class="social-btn" href="#">📸</a>
+          <a class="social-btn" href="#">▶️</a>
+          <a class="social-btn" href="#">💬</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>الأقسام</h4>
+        <a href="#">نبراس الفضاء</a>
+        <a href="#">مختبر نبراس</a>
+        <a href="#">قصص نبراس</a>
+        <a href="#">أكاديمية الرسم</a>
+        <a href="#">جغرافيا مع نبراس</a>
+      </div>
+      <div class="footer-col">
+        <h4>الشركة</h4>
+        <a href="#">من نحن</a>
+        <a href="#">فريق العمل</a>
+        <a href="#">وظائف</a>
+        <a href="#">المدونة</a>
+        <a href="#">تواصل معنا</a>
+      </div>
+      <div class="footer-col">
+        <h4>الدعم</h4>
+        <a href="#">الأسئلة الشائعة</a>
+        <a href="#">سياسة الخصوصية</a>
+        <a href="#">شروط الاستخدام</a>
+        <a href="#">استرداد الأموال</a>
+        <a href="#">الأمان</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 نبراس تون - Nebras-Toon. جميع الحقوق محفوظة.</p>
+      <p>🇸🇦 صُنع بكل ❤️ للعالم العربي</p>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+// ===== CURSOR =====
+const cursor = document.getElementById('cursor');
+const cursors = ['⭐','🌟','✨','🎯','🚀','🎮'];
+let cursorIdx = 0;
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+setInterval(() => {
+  cursorIdx = (cursorIdx + 1) % cursors.length;
+  cursor.textContent = cursors[cursorIdx];
+}, 2000);
+
+// ===== PROGRESS BAR =====
+window.addEventListener('scroll', () => {
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  const p = (window.scrollY / h) * 100;
+  document.getElementById('progress').style.width = p + '%';
+});
+
+// ===== SCENE STARS =====
+const sceneStars = document.getElementById('sceneStars');
+for(let i=0;i<30;i++){
+  const s = document.createElement('div');
+  s.className = 's-star';
+  const size = Math.random() * 2 + 1;
+  s.style.cssText = `width:${size}px;height:${size}px;top:${Math.random()*70}%;left:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${Math.random()*2+1}s`;
+  sceneStars.appendChild(s);
+}
+
+// ===== QUIZ DOTS =====
+const quizDots = document.getElementById('quizDots');
+const colors = ['#6C2FF7','#FF3DA0','#00E5FF','#FFD700','#00FF9D'];
+for(let i=0;i<20;i++){
+  const d = document.createElement('div');
+  d.className = 'qdot';
+  const size = Math.random()*20+10;
+  d.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};animation-delay:${Math.random()*3}s;animation-duration:${Math.random()*2+2}s`;
+  quizDots.appendChild(d);
+}
+
+// ===== SCROLL REVEAL =====
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((e,i) => {
+    if(e.isIntersecting){
+      setTimeout(() => e.target.classList.add('visible'), i*80);
+    }
+  });
+}, { threshold: 0.1 });
+revealEls.forEach(el => observer.observe(el));
+
+// ===== MODAL =====
+function openModal(plan){
+  document.getElementById('modal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('payForm').style.display = 'block';
+  document.getElementById('successState').classList.remove('show');
+  if(plan === 'yearly'){
+    document.getElementById('modalPlanName').textContent = 'الخطة السنوية 🌈';
+    document.getElementById('modalPlanPrice').textContent = '199 ريال';
+  } else {
+    document.getElementById('modalPlanName').textContent = 'الخطة الشهرية 🚀';
+    document.getElementById('modalPlanPrice').textContent = '29 ريال';
+  }
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.getElementById('modal').addEventListener('click', e => {
+  if(e.target === document.getElementById('modal')) closeModal();
+});
+
+// CARD NUMBER FORMAT
+document.getElementById('cardNum').addEventListener('input', e => {
+  let v = e.target.value.replace(/\D/g,'').slice(0,16);
+  e.target.value = v.match(/.{1,4}/g)?.join(' ') || v;
+});
+
+function processPayment(){
+  const btn = document.querySelector('.pay-btn');
+  btn.textContent = '⏳ جاري المعالجة...';
+  btn.style.opacity = '0.7';
+  setTimeout(() => {
+    document.getElementById('payForm').style.display = 'none';
+    document.getElementById('successState').classList.add('show');
+  }, 2000);
+}
+
+// ===== QUIZ =====
+const quizData = [
+  { q:'من هو أكبر كوكب في المجموعة الشمسية؟ 🪐', opts:['🔴 المريخ','🪐 المشتري','🔵 نبتون','⭐ الشمس (ليست كوكباً)'], ans:1 },
+  { q:'كم عدد أضلاع المثلث؟ 📐', opts:['2️⃣ اثنان','3️⃣ ثلاثة','4️⃣ أربعة','5️⃣ خمسة'], ans:1 },
+  { q:'ما هي عاصمة المملكة العربية السعودية؟ 🇸🇦', opts:['🏙️ جدة','🕌 مكة المكرمة','🌆 الرياض','🌊 الدمام'], ans:2 },
+  { q:'ما هو أسرع حيوان بري؟ 🐆', opts:['🦁 الأسد','🐆 الفهد','🐎 الحصان','🐺 الذئب'], ans:1 },
+];
+let currentQ = 0, score = 0, answered = false;
+
+function answerQuiz(el, correct){
+  if(answered) return;
+  answered = true;
+  const opts = document.querySelectorAll('.quiz-opt');
+  opts.forEach(o => o.style.pointerEvents = 'none');
+  if(correct){
+    el.classList.add('correct');
+    score += 100;
+    document.getElementById('quizScore').textContent = score;
+    showToast('🎉','إجابة صحيحة! +100 نقطة');
+  } else {
+    el.classList.add('wrong');
+    const correctOpt = opts[quizData[currentQ].ans];
+    correctOpt.classList.add('correct');
+    showToast('😅','إجابة خاطئة! حاول مرة أخرى');
+  }
+  setTimeout(() => {
+    currentQ = (currentQ + 1) % quizData.length;
+    answered = false;
+    loadQuiz();
+  }, 2000);
+}
+
+function loadQuiz(){
+  const data = quizData[currentQ];
+  document.getElementById('quizQuestion').textContent = data.q;
+  const container = document.getElementById('quizOptions');
+  container.innerHTML = '';
+  data.opts.forEach((opt,i) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-opt';
+    div.textContent = opt;
+    div.onclick = () => answerQuiz(div, i === data.ans);
+    container.appendChild(div);
+  });
+}
+
+// ===== PLAY TOGGLE =====
+let playing = false;
+function togglePlay(){
+  playing = !playing;
+  document.getElementById('playBtn').textContent = playing ? '⏸' : '▶';
+  document.getElementById('playOverlay').style.background = playing ? 'transparent' : 'rgba(0,0,0,0.2)';
+}
+
+// ===== TOAST =====
+let toastTimer;
+function showToast(icon, msg){
+  const t = document.getElementById('toast');
+  t.querySelector('.toast-icon').textContent = icon;
+  t.querySelector('.toast-text').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ===== EMAIL SUBSCRIBE =====
+function subscribeEmail(){
+  const e = document.getElementById('emailInput').value;
+  if(!e){ showToast('⚠️','أدخل بريدك الإلكتروني!'); return; }
+  document.getElementById('emailInput').value = '';
+  showToast('📬','تم الاشتراك بنجاح! شكراً لك 🎉');
+}
+
+// ===== SHOW INITIAL TOAST =====
+setTimeout(() => showToast('🎯', 'جرب المسابقة المجانية!'), 3000);
+</script>
+</body>
+</html>
